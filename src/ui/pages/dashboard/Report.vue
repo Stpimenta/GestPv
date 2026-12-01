@@ -292,9 +292,7 @@ onUnmounted(() => {
           <p class="card-value" style="color: #68B6FF">
             {{
               formatters.currencyBRL(
-                reportStore.data.contributions?.length > 0
-                  ? reportStore.data.balancePreviousMonth
-                  : 0
+                reportStore.data.balancePreviousMonth ?? 0
               )
             }}
           </p>
@@ -308,9 +306,7 @@ onUnmounted(() => {
           <p class="card-value" style="color: #5275E8">
             {{
               formatters.currencyBRL(
-                reportStore.data.contributions?.length > 0
-                  ? reportStore.data.balanceAtMonth
-                  : 0
+                reportStore.data.balanceAtMonth ?? 0
               )
             }}
 
@@ -325,9 +321,7 @@ onUnmounted(() => {
           <p class="card-value" style="color: #f59e0b">
             {{
               formatters.currencyBRL(
-                reportStore.data.contributions?.length > 0
-                  ? reportStore.data.balanceAtNextMonth
-                  : 0
+                reportStore.data.balanceAtNextMonth ?? 0
               )
             }}
           </p>
