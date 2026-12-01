@@ -306,7 +306,8 @@ onUnmounted(() => {
           <p class="card-value" style="color: #5275E8">
             {{
               formatters.currencyBRL(
-                reportStore.data.balanceAtMonth ?? 0
+                (reportStore.data.totalMonthlyContributions ?? 0) -
+                  (reportStore.data.totalMonthlyExpenses ?? 0)
               )
             }}
 
