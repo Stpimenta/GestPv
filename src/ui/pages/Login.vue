@@ -69,8 +69,10 @@ const passwordInput = ref<InstanceType<typeof Password> | any>(null);
 
 onMounted(() => {
 
-    if (auth.credentials) {
+    if (auth.isAuthenticated) {
         router.push('/dash')
+    } else if (auth.credentials) {
+        auth.logout();
     }
 })
 

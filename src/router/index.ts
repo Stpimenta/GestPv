@@ -64,9 +64,13 @@ const allowedRolesForDashSystem: EnumRole[] = [
 router.beforeEach((to,_from,next)=>{
     const authStore = userAuthStore();
 
+    if(authStore.credentials && !authStore.isAuthenticated){
+        authStore.logout();
+    }
+
     if(to.path.startsWith("/dash")){
 
-        if(!authStore.credentials){
+        if(!authStore.isAuthenticated || !authStore.credentials){
             return next({path:'/'});
         }
 
