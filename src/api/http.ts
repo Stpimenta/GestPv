@@ -1,5 +1,6 @@
 import axios, { type AxiosInstance, AxiosError } from 'axios';
 import { userAuthStore } from '@/stores';
+import { router } from '@/router';
 import { ApiErrorCode } from './errors';
 
 
@@ -19,6 +20,9 @@ ibpvApi.interceptors.request.use((config) => {
 
   if (isExpired) {
     auth.logout();
+    if (router.currentRoute.value.path !== '/') {
+      void router.replace('/');
+    }
 
     const error = new AxiosError(
       'Token expired',
@@ -30,5 +34,20 @@ ibpvApi.interceptors.request.use((config) => {
   config.headers.Authorization = `Bearer ${credentials.jwt}`;
   return config;
 });
+
+ibpvApi.interceptors.response.use(
+  (response) => response,
+  (error: AxiosError) => {
+    const isLoginRequest = error.config?.url?.toLowerCase().includes('/login');
+    if (error.response?.status === 401 && !isLoginRequest) {
+      const auth = userAuthStore();
+      auth.logout();
+      if (router.currentRoute.value.path !== '/') {
+        void router.replace('/');
+      }
+    }
+    return Promise.reject(error);
+  }
+);
 
 export default ibpvApi;

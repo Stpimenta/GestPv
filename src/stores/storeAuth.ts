@@ -9,6 +9,15 @@ export const userAuthStore = defineStore("login", {
     error: null as string | null,
   }),
 
+  getters: {
+    isAuthenticated: (state): boolean => {
+      if (!state.credentials?.jwt || typeof state.credentials.exp !== "number") {
+        return false;
+      }
+      return Date.now() < state.credentials.exp * 1000;
+    },
+  },
+
   actions: {
     async login(payload: modelLoginRequest) {
       this.loading = true;
